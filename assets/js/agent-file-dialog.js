@@ -139,16 +139,25 @@
         });
     }
 
-    buttons.forEach(function (button) {
-        button.addEventListener('click', function (event) {
-            event.preventDefault();
-            event.stopPropagation();
-            var url = button.getAttribute('data-agent-file');
-            var title = button.getAttribute('data-agent-title') || 'Agent';
-            if (url) {
-                openDialog(title, url);
-            }
-        });
+    document.addEventListener('click', function (event) {
+        var trigger = event.target && typeof event.target.closest === 'function'
+            ? event.target.closest('[data-agent-file]')
+            : null;
+        if (!trigger) {
+            return;
+        }
+        var url = trigger.getAttribute('data-agent-file');
+        var title = trigger.getAttribute('data-agent-title') || 'Agent';
+        if (!url) {
+            return;
+        }
+        try {
+            openDialog(title, url);
+        } catch (error) {
+            return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
     });
 
     copyButton.addEventListener('click', handleCopy);
