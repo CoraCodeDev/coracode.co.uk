@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://coracode.co.uk/sitemap.xml

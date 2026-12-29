@@ -3,19 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}</title>
-    {% if page.description %}
-    <meta name="description" content="{{ page.description }}">
-    {% else %}
-    <meta name="description" content="{{ site.description }}">
+    {% assign page_title = site.title %}
+    {% if page.title %}
+    {% assign page_title = page.title | append: " - " | append: site.title %}
     {% endif %}
+    {% assign page_description = page.description | default: site.description %}
+    {% assign canonical_url = page.url | absolute_url %}
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ page_description }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <meta property="og:title" content="{{ page_title }}">
+    <meta property="og:description" content="{{ page_description }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:site_name" content="{{ site.title }}">
+    {% if page.og_image %}
+    <meta property="og:image" content="{{ page.og_image }}">
+    {% endif %}
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ page_title }}">
+    <meta name="twitter:description" content="{{ page_description }}">
+    {% if page.og_image %}
+    <meta name="twitter:image" content="{{ page.og_image }}">
+    {% endif %}
+    <meta name="theme-color" content="#0f172a">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "name": {{ site.title | jsonify }},
+                "url": {{ site.url | jsonify }},
+                "sameAs": [
+                    "https://github.com/CoraCodeDev",
+                    "https://blog.coracode.co.uk"
+                ]
+            },
+            {
+                "@type": "WebSite",
+                "name": {{ site.title | jsonify }},
+                "url": {{ site.url | jsonify }},
+                "publisher": {
+                    "@type": "Organization",
+                    "name": {{ site.title | jsonify }}
+                }
+            }
+        ]
+    }
+    </script>
     <link rel="icon" type="image/png" href="/assets/logo.png">
     <link rel="stylesheet" href="/assets/css/style.css">
     {% if site.google_analytics %}
-    <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      (function () {
+        var consentChoice = null;
+        try { consentChoice = localStorage.getItem('coracode-analytics-consent'); } catch (e) {}
+        if (consentChoice === 'accepted') {
+          gtag('consent', 'default', {'analytics_storage': 'granted', 'ad_storage': 'denied'});
+        } else if (consentChoice === 'rejected') {
+          gtag('consent', 'default', {'analytics_storage': 'denied', 'ad_storage': 'denied'});
+        } else {
+          gtag('consent', 'default', {'analytics_storage': 'denied', 'ad_storage': 'denied', 'wait_for_update': 500});
+        }
+      })();
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+    <script>
       gtag('js', new Date());
       gtag('config', '{{ site.google_analytics }}');
     </script>
@@ -28,5 +84,24 @@
         {{ content }}
     </main>
     {% include footer.html %}
+    {% if site.google_analytics %}
+    <div id="consent-banner" class="consent-banner" role="region" aria-label="Analytics consent" hidden>
+        <p>We use analytics to see which pages help people. No tracking until you say yes.</p>
+        <details class="consent-details">
+            <summary>How analytics works here</summary>
+            <ul>
+                <li>We use Google Analytics 4 to see how the site is used.</li>
+                <li>Reports are anonymised and aggregated; there is no ad tracking.</li>
+                <li>Your choice is remembered in this browser only.</li>
+            </ul>
+        </details>
+        <div class="consent-actions">
+            <button type="button" id="consent-accept" class="consent-btn consent-btn-primary">Accept analytics</button>
+            <button type="button" id="consent-reject" class="consent-btn consent-btn-outline">Reject</button>
+        </div>
+    </div>
+    {% endif %}
+    <script src="/assets/js/consent.js"></script>
+    <script src="/assets/js/analytics.js"></script>
 </body>
 </html>
