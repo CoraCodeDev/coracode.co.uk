@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 1492" width="360" height="1492" role="img" aria-labelledby="diagramTitle diagramDesc">
+<title id="diagramTitle">How we run AI agents: workflow diagram</title>
+<desc id="diagramDesc">Workflow diagram: Me gives the brief to a general agent, who talks both ways with an orchestrator. The orchestrator works with a planner and then an implementer. An independent security review checks the work; on failure it loops back to the implementer. QA then verifies the result against the brief, a pull request runs continuous integration checks, and only Me approves the merge.</desc>
+<defs>
+<marker id="arrowEnd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#06b6d4"/>
+</marker>
+<marker id="arrowSmall" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse">
+<path d="M 0 0 L 10 5 L 0 10 z" fill="#06b6d4"/>
+</marker>
+</defs>
+
+<rect x="36" y="24" width="288" height="124" rx="12" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+<text x="60" y="62" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="start">Me</text>
+<text x="60" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#06b6d4" font-weight="700" text-anchor="start">Human in charge</text>
+<text x="60" y="114" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="start">Gives the brief</text>
+<text x="60" y="136" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="start">Approves every merge</text>
+<rect x="36" y="188" width="288" height="124" rx="12" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+<text x="60" y="226" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="start">General agent</text>
+<text x="60" y="252" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#06b6d4" font-weight="700" text-anchor="start">First contact</text>
+<text x="60" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="start">Talks it through</text>
+<text x="60" y="300" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="start">Routes it onward</text>
+<rect x="36" y="352" width="288" height="124" rx="12" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+<text x="60" y="390" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="start">Orchestrator</text>
+<text x="60" y="416" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#06b6d4" font-weight="700" text-anchor="start">Runs the workflow</text>
+<text x="60" y="442" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="start">Prepares context</text>
+<text x="60" y="464" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="start">Tracks every gate</text>
+<rect x="36" y="516" width="288" height="124" rx="12" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+<text x="60" y="554" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="start">Planner</text>
+<text x="60" y="580" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#06b6d4" font-weight="700" text-anchor="start">Plans before code</text>
+<text x="60" y="606" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="start">Sets clear steps</text>
+<text x="60" y="628" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="start">Defines acceptance</text>
+<rect x="36" y="680" width="288" height="124" rx="12" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+<text x="60" y="718" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="start">Implementer</text>
+<text x="60" y="744" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#06b6d4" font-weight="700" text-anchor="start">Builds to plan</text>
+<text x="60" y="770" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="start">Works on one branch</text>
+<text x="60" y="792" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="start">Shares test evidence</text>
+<rect x="36" y="844" width="288" height="124" rx="12" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+<text x="60" y="882" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="start">Security review</text>
+<text x="60" y="908" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#06b6d4" font-weight="700" text-anchor="start">Independent check</text>
+<text x="60" y="934" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="start">Checks diff + tests</text>
+<text x="60" y="956" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="start">Fail: loop back</text>
+<rect x="36" y="1008" width="288" height="124" rx="12" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+<text x="60" y="1046" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="start">QA</text>
+<text x="60" y="1072" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#06b6d4" font-weight="700" text-anchor="start">Verifies the work</text>
+<text x="60" y="1098" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="start">Checks the result</text>
+<text x="60" y="1120" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="start">against the brief</text>
+<rect x="36" y="1172" width="288" height="124" rx="12" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+<text x="60" y="1210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="start">Pull request</text>
+<text x="60" y="1236" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#06b6d4" font-weight="700" text-anchor="start">CI checks run</text>
+<text x="60" y="1262" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="start">Opened for review</text>
+<text x="60" y="1284" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="start">Waits for the human</text>
+<rect x="36" y="1336" width="288" height="124" rx="12" fill="#1e293b" stroke="#06b6d4" stroke-width="1.5"/>
+<text x="60" y="1374" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" fill="#f8fafc" font-weight="700" text-anchor="start">Me: merge</text>
+<text x="60" y="1400" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#06b6d4" font-weight="700" text-anchor="start">Only me</text>
+<text x="60" y="1426" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="start">Reviews the pull request</text>
+<text x="60" y="1448" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" fill="#94a3b8" font-weight="400" text-anchor="start">Decides: merge, or not</text>
+<line x1="180" y1="152" x2="180" y2="184" stroke="#06b6d4" stroke-width="3" marker-end="url(#arrowEnd)"/>
+<line x1="180" y1="316" x2="180" y2="348" stroke="#06b6d4" stroke-width="3" marker-start="url(#arrowSmall)" marker-end="url(#arrowSmall)"/>
+<line x1="180" y1="480" x2="180" y2="512" stroke="#06b6d4" stroke-width="3" marker-end="url(#arrowEnd)"/>
+<line x1="180" y1="644" x2="180" y2="676" stroke="#06b6d4" stroke-width="3" marker-end="url(#arrowEnd)"/>
+<line x1="180" y1="808" x2="180" y2="840" stroke="#06b6d4" stroke-width="3" marker-end="url(#arrowEnd)"/>
+<line x1="180" y1="972" x2="180" y2="1004" stroke="#06b6d4" stroke-width="3" marker-end="url(#arrowEnd)"/>
+<line x1="180" y1="1136" x2="180" y2="1168" stroke="#06b6d4" stroke-width="3" marker-end="url(#arrowEnd)"/>
+<line x1="180" y1="1300" x2="180" y2="1332" stroke="#06b6d4" stroke-width="3" marker-end="url(#arrowEnd)"/>
+<line x1="318" y1="906" x2="342" y2="906" stroke="#0891b2" stroke-width="3"/>
+<line x1="318" y1="742" x2="342" y2="742" stroke="#0891b2" stroke-width="3"/>
+<path d="M 318 906 H 342 V 742 H 318" fill="none" stroke="#0891b2" stroke-width="3" stroke-dasharray="7 6" marker-end="url(#arrowEnd)"/>
+</svg>
