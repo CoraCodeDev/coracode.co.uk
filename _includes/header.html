@@ -9,7 +9,7 @@
             <span></span>
         </button>
         <ul>
-            {% assign nav_items = "Home,Projects,Skills,About,Blog,Contact" | split: "," %}
+            {% assign nav_items = "Home,Projects,About,Blog,Contact" | split: "," %}
             {% for item in nav_items %}
             {% assign slug = item | downcase %}
             {% if slug == "blog" %}
