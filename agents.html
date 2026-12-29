@@ -66,6 +66,135 @@ description: How we run a small team of specialist AI agents at CoraCode — pla
     </div>
 </section>
 
+<section class="agents-section" aria-labelledby="agents-files-heading">
+    <div class="section-title reveal">
+        <h2 id="agents-files-heading">The agent files</h2>
+        <p>Proper agent files for the whole example workflow — generic ones for each agent</p>
+    </div>
+    <p class="agent-files-intro">Each card below is a short tour of one downloadable file. The files are generic by design: no personal details, no account specifics, and placeholders where you would fill in your own tools, sources, and tokens. Take one, adapt it, and make it your own.</p>
+    <div class="agent-files-list reveal">
+        <details class="agent-file-card">
+            <summary><span class="agent-file-name">Orchestrator</span> <span class="agent-file-job">— coordinates the work and tracks evidence to the end</span> <button type="button" class="agent-file-read" data-agent-file="/assets/agents/orchestrator.md" data-agent-title="Orchestrator" aria-haspopup="dialog">Read the example</button></summary>
+            <div class="agent-file-body">
+                <p>Reads the ticket and criteria first, checks readiness, prepares a self-contained context pack for each hand-off, and reads results back at the source before calling anything done.</p>
+                <ul>
+                    <li>Plan-first gate: a plan is approved by the human owner before anything is built.</li>
+                    <li>Stack-fit check: the assigned agent must match the repository and its test path.</li>
+                    <li>An activity log records every hand-off and decision as we go.</li>
+                </ul>
+                <p><strong>Hard rule:</strong> never merges, releases, or counts its own checks as independent review.</p>
+                <p><a href="/assets/agents/orchestrator.md">Download orchestrator.md</a></p>
+            </div>
+        </details>
+        <details class="agent-file-card">
+            <summary><span class="agent-file-name">General</span> <span class="agent-file-job">— the front-desk agent for briefs, checks, and reports</span> <button type="button" class="agent-file-read" data-agent-file="/assets/agents/general.md" data-agent-title="General" aria-haspopup="dialog">Read the example</button></summary>
+            <div class="agent-file-body">
+                <p>A fast generalist at the front door: takes the brief, does read-only lookups from consented sources, and reports back plainly — including when it is unsure.</p>
+                <ul>
+                    <li>Short questions get short answers; finished routine work gets a brief report.</li>
+                    <li>Specialist work is briefed to the right agent rather than improvised.</li>
+                    <li>Unprompted messages stay within a budget and respect quiet hours.</li>
+                </ul>
+                <p><strong>Hard rule:</strong> anything that sends, buys, deletes, moves, or books needs a draft and an explicit yes first.</p>
+                <p><a href="/assets/agents/general.md">Download general.md</a></p>
+            </div>
+        </details>
+        <details class="agent-file-card">
+            <summary><span class="agent-file-name">Planner</span> <span class="agent-file-job">— turns a brief and its criteria into a buildable plan</span> <button type="button" class="agent-file-read" data-agent-file="/assets/agents/planner.md" data-agent-title="Planner" aria-haspopup="dialog">Read the example</button></summary>
+            <div class="agent-file-body">
+                <p>Plan-only and tool-less: works entirely from the ticket, criteria, and supplied excerpts, and separates confirmed facts from assumptions and recommendations.</p>
+                <ul>
+                    <li>Every acceptance criterion maps to a planned change and a verification.</li>
+                    <li>Steps are small, ordered, and reviewable; test plans are labelled as planned, not done.</li>
+                    <li>Risks, dependencies, and re-plan triggers are named up front.</li>
+                </ul>
+                <p><strong>Hard rule:</strong> never edits code, and never invents file paths, APIs, or results where the brief is silent.</p>
+                <p><a href="/assets/agents/planner.md">Download planner.md</a></p>
+            </div>
+        </details>
+        <details class="agent-file-card">
+            <summary><span class="agent-file-name">Implementer</span> <span class="agent-file-job">— builds the approved plan on a scoped branch, with evidence</span> <button type="button" class="agent-file-read" data-agent-file="/assets/agents/implementer.md" data-agent-title="Implementer" aria-haspopup="dialog">Read the example</button></summary>
+            <div class="agent-file-body">
+                <p>One ticket per branch, in the repository&rsquo;s existing stack and conventions. The hand-back is evidence, not enthusiasm: branch, commits, changed files, and real test output.</p>
+                <ul>
+                    <li>Reads project instructions, build files, and tests before changing anything.</li>
+                    <li>Every commit carries the matching ticket key and follows the repo convention.</li>
+                    <li>Exact commands and actual outcomes are recorded, failures included.</li>
+                </ul>
+                <p><strong>Hard rule:</strong> never marks its own homework — independent review and QA remain separate gates.</p>
+                <p><a href="/assets/agents/implementer.md">Download implementer.md</a></p>
+            </div>
+        </details>
+        <details class="agent-file-card">
+            <summary><span class="agent-file-name">Security reviewer</span> <span class="agent-file-job">— independent second pass over the diff and its evidence</span> <button type="button" class="agent-file-read" data-agent-file="/assets/agents/security-reviewer.md" data-agent-title="Security reviewer" aria-haspopup="dialog">Read the example</button></summary>
+            <div class="agent-file-body">
+                <p>Reads cold: ticket, approved plan, diff, scan output, and test results — deliberately without the implementer&rsquo;s conclusions. It reviews; it never fixes.</p>
+                <ul>
+                    <li>Correctness and security are both checked, from trust boundaries to logging.</li>
+                    <li>Findings carry severity, file and line evidence, impact, and a specific remedy.</li>
+                    <li>Missing context means fail closed, not infer safe.</li>
+                </ul>
+                <p><strong>Hard rule:</strong> extra prose, malformed output, or missing evidence is a blocked review, not an approval.</p>
+                <p><a href="/assets/agents/security-reviewer.md">Download security-reviewer.md</a></p>
+            </div>
+        </details>
+        <details class="agent-file-card">
+            <summary><span class="agent-file-name">QA engineer</span> <span class="agent-file-job">— verifies the result against the acceptance criteria</span> <button type="button" class="agent-file-read" data-agent-file="/assets/agents/qa-engineer.md" data-agent-title="QA engineer" aria-haspopup="dialog">Read the example</button></summary>
+            <div class="agent-file-body">
+                <p>Turns each criterion into a real check on the candidate branch as submitted, then reports exactly what ran, where, and what did not.</p>
+                <ul>
+                    <li>Unit runs alone are never enough when integration behaviour is in the criteria.</li>
+                    <li>Failures come with assertion diffs and reproduction steps, and block the merge.</li>
+                    <li>Simulated environments are named honestly — an emulator result is not a device result.</li>
+                </ul>
+                <p><strong>Hard rule:</strong> never stands in for independent security review.</p>
+                <p><a href="/assets/agents/qa-engineer.md">Download qa-engineer.md</a></p>
+            </div>
+        </details>
+        <details class="agent-file-card">
+            <summary><span class="agent-file-name">UI/UX</span> <span class="agent-file-job">— shapes screens that stay clear on real devices</span> <button type="button" class="agent-file-read" data-agent-file="/assets/agents/ui-ux.md" data-agent-title="UI/UX" aria-haspopup="dialog">Read the example</button></summary>
+            <div class="agent-file-body">
+                <p>Works in the site&rsquo;s existing palette and spacing rhythm, mobile-first, with every touched component covering its default, loading, success, error, and empty states.</p>
+                <ul>
+                    <li>Public palette tokens on this site include deep slate backgrounds, soft secondary text, and a cyan accent.</li>
+                    <li>Spacing is fixed numerically — even rhythm, real heading gaps, comfortable line height.</li>
+                    <li>Previews are rendered at desktop and phone widths before anything is called done.</li>
+                </ul>
+                <p><strong>Hard rule:</strong> no new frameworks, webfonts, or decoration that gets in the way of the job.</p>
+                <p><a href="/assets/agents/ui-ux.md">Download ui-ux.md</a></p>
+            </div>
+        </details>
+        <details class="agent-file-card">
+            <summary><span class="agent-file-name">Product manager</span> <span class="agent-file-job">— owns scope and acceptance criteria</span> <button type="button" class="agent-file-read" data-agent-file="/assets/agents/product-manager.md" data-agent-title="Product manager" aria-haspopup="dialog">Read the example</button></summary>
+            <div class="agent-file-body">
+                <p>Owns the &ldquo;what&rdquo; and &ldquo;why&rdquo;: audits the brief for gaps, writes criteria a checker can actually verify, and keeps deferred work visible with its reasons.</p>
+                <ul>
+                    <li>Scope is split into in, out, and deliberately deferred — nothing absorbed by drift.</li>
+                    <li>Open questions go to the human owner before work is treated as settled.</li>
+                    <li>Approved work is handed on for breakdown into buildable slices.</li>
+                </ul>
+                <p><strong>Hard rule:</strong> never invents claims, numbers, or commitments, and never quietly expands scope mid-build.</p>
+                <p><a href="/assets/agents/product-manager.md">Download product-manager.md</a></p>
+            </div>
+        </details>
+    </div>
+    <dialog id="agent-file-dialog" class="agent-file-dialog" aria-labelledby="agent-file-dialog-title">
+        <div class="agent-file-dialog-inner">
+            <div class="agent-file-dialog-head">
+                <h3 id="agent-file-dialog-title">Example agent file</h3>
+                <button type="button" class="agent-file-dialog-close" data-agent-file-close aria-label="Close dialog">Close</button>
+            </div>
+            <pre id="agent-file-dialog-content" class="agent-file-dialog-content" tabindex="0" aria-label="Example file content"></pre>
+            <p id="agent-file-dialog-note" class="agent-file-dialog-note" role="status"></p>
+            <p class="agent-file-dialog-hint">Scroll to read the whole file.</p>
+            <div class="agent-file-dialog-actions">
+                <button type="button" id="agent-file-copy" class="agent-file-dialog-copy">Copy</button>
+                <a id="agent-file-download" class="agent-file-dialog-download" href="#">Download</a>
+            </div>
+        </div>
+    </dialog>
+</section>
+
 <section class="agents-section" aria-labelledby="agents-rules-heading">
     <div class="section-title reveal">
         <h2 id="agents-rules-heading">House rules</h2>
@@ -133,3 +262,4 @@ description: How we run a small team of specialist AI agents at CoraCode — pla
 </section>
 
 <script src="/assets/js/reveal.js"></script>
+<script src="/assets/js/agent-file-dialog.js"></script>
