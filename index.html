@@ -13,7 +13,7 @@ description: CoraCode builds software products, developer tools, and open source
         <h2>What We Build</h2>
         <p>Three lanes, one workshop</p>
     </div>
-    <div class="pillars">
+    <div class="pillars reveal">
         <div class="pillar">
             <div class="pillar-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -47,12 +47,129 @@ description: CoraCode builds software products, developer tools, and open source
     </div>
 </section>
 
-<section>
+<section class="glance-section" id="glance" aria-labelledby="glance-heading">
+    <div class="glance-feature-grid reveal">
+        <div class="glance-feature-copy">
+            <h2 id="glance-heading">Glance: the useful stuff, at a desk glance</h2>
+            <p><strong>Glance is an ESP32-C3 desk dashboard</strong> — a Waveshare ESP32-C3-Zero with a 2.0&quot; ST7789 TFT in a custom 3D-printed enclosure. It rotates through panels for the clock, weather, calendar, rail departures, Sonos now-playing, photos and Kilo Code, driven by a Go + Docker backend on a home server.</p>
+            <p>Print the enclosure, flash the display, run the backend: three steps, then the useful stuff is just… there, at a glance.</p>
+            <div class="glance-cta-row">
+                <a href="https://github.com/CoraCodeDev/glance" class="btn" target="_blank" rel="noopener">View Glance on GitHub</a>
+                <a href="https://makerworld.com/en/models/3192511-glance" class="btn btn-outline" target="_blank" rel="noopener">MakerWorld model</a>
+            </div>
+            <code class="docker-chip">docker pull ghcr.io/coracodedev/glance:v1.0.16</code>
+        </div>
+        <div class="glance-cover-wrap">
+            <img src="https://makerworld.bblmw.com/makerworld/model/US61f7339a8f7d75/design/c2d52ee4ba3eba14.jpg" alt="Glance ESP32 desk dashboard in its custom 3D-printed enclosure" loading="lazy">
+        </div>
+    </div>
+
+    <h3 class="glance-subheading">A few of the panels</h3>
+    <p class="glance-disclaimer">Illustrative previews — simplified mockups, not screenshots.</p>
+    <div class="mock-panels-grid">
+        <figure class="mock-panel reveal">
+            <svg viewBox="0 0 240 300" aria-hidden="true" focusable="false">
+                <rect x="4" y="4" width="232" height="292" rx="8" fill="#1e293b"></rect>
+                <text x="120" y="148" font-size="52" font-weight="700" fill="#f8fafc" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">09:41</text>
+                <text x="120" y="180" font-size="15" fill="#94a3b8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Today</text>
+                <circle cx="84" cy="238" r="5" fill="#06b6d4"></circle>
+                <circle cx="102" cy="238" r="5" fill="#94a3b8"></circle>
+                <circle cx="120" cy="238" r="5" fill="#94a3b8"></circle>
+                <circle cx="138" cy="238" r="5" fill="#94a3b8"></circle>
+                <circle cx="156" cy="238" r="5" fill="#94a3b8"></circle>
+            </svg>
+            <figcaption><strong>Clock</strong><span>The time, plain and clear</span></figcaption>
+        </figure>
+        <figure class="mock-panel reveal">
+            <svg viewBox="0 0 240 300" aria-hidden="true" focusable="false">
+                <rect x="4" y="4" width="232" height="292" rx="8" fill="#1e293b"></rect>
+                <circle cx="98" cy="92" r="24" fill="none" stroke="#06b6d4" stroke-width="5"></circle>
+                <path d="M98 52 V64 M98 120 V132 M58 92 H70 M126 92 H138 M70 64 L78 72 M118 112 L126 120 M126 64 L118 72 M78 112 L70 120" stroke="#06b6d4" stroke-width="5" stroke-linecap="round" fill="none"></path>
+                <text x="120" y="208" font-size="52" font-weight="700" fill="#f8fafc" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">18°</text>
+                <text x="120" y="240" font-size="15" fill="#94a3b8" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif">Partly cloudy</text>
+            </svg>
+            <figcaption><strong>Weather</strong><span>Conditions at a glance</span></figcaption>
+        </figure>
+        <figure class="mock-panel reveal">
+            <svg viewBox="0 0 240 300" aria-hidden="true" focusable="false">
+                <rect x="4" y="4" width="232" height="292" rx="8" fill="#1e293b"></rect>
+                <rect x="70" y="52" width="100" height="100" rx="12" fill="#0f172a" stroke="#94a3b8" stroke-width="2"></rect>
+                <path d="M108 122 V80 L148 72 V114" stroke="#06b6d4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"></path>
+                <ellipse cx="98" cy="124" rx="10" ry="7" fill="#06b6d4"></ellipse>
+                <ellipse cx="138" cy="116" rx="10" ry="7" fill="#06b6d4"></ellipse>
+                <rect x="40" y="198" width="160" height="8" rx="4" fill="#94a3b8" opacity="0.35"></rect>
+                <rect x="40" y="198" width="64" height="8" rx="4" fill="#06b6d4"></rect>
+                <polygon points="82,232 104,244 82,256" fill="#94a3b8"></polygon>
+                <polygon points="114,230 140,244 114,258" fill="#f8fafc"></polygon>
+                <polygon points="158,232 136,244 158,256" fill="#94a3b8"></polygon>
+            </svg>
+            <figcaption><strong>Now playing</strong><span>What is playing on Sonos</span></figcaption>
+        </figure>
+        <figure class="mock-panel reveal">
+            <svg viewBox="0 0 240 300" aria-hidden="true" focusable="false">
+                <rect x="4" y="4" width="232" height="292" rx="8" fill="#1e293b"></rect>
+                <rect x="35" y="52" width="170" height="10" rx="5" fill="#06b6d4"></rect>
+                <rect x="35" y="96" width="44" height="20" rx="8" fill="none" stroke="#94a3b8" stroke-width="2"></rect>
+                <rect x="92" y="101" width="96" height="10" rx="5" fill="#94a3b8" opacity="0.6"></rect>
+                <circle cx="198" cy="106" r="5" fill="#06b6d4"></circle>
+                <rect x="35" y="146" width="44" height="20" rx="8" fill="none" stroke="#94a3b8" stroke-width="2"></rect>
+                <rect x="92" y="151" width="70" height="10" rx="5" fill="#94a3b8" opacity="0.6"></rect>
+                <rect x="35" y="196" width="44" height="20" rx="8" fill="none" stroke="#94a3b8" stroke-width="2"></rect>
+                <rect x="92" y="201" width="110" height="10" rx="5" fill="#94a3b8" opacity="0.6"></rect>
+                <circle cx="198" cy="206" r="5" fill="#06b6d4"></circle>
+            </svg>
+            <figcaption><strong>Calendar</strong><span>What is next today</span></figcaption>
+        </figure>
+    </div>
+</section>
+
+<section class="glance-section" id="how-glance-works">
     <div class="section-title">
+        <h2>From desk display to home server</h2>
+        <p>How Glance fits together</p>
+    </div>
+    <figure class="glance-diagram reveal">
+        <picture>
+            <source media="(max-width: 640px)" srcset="/assets/glance-diagram-mobile.svg">
+            <img src="/assets/glance-diagram.svg" alt="Diagram: an ESP32-C3 desk display rotating panels connects over WiFi/LAN to a Go and Docker backend on a home server. The backend serves weather, calendar, rail, Sonos now-playing, photos and Kilo Code panels. An admin UI configures the panels in the browser." width="1000" height="360">
+        </picture>
+        <figcaption>The display gets its panels over WiFi/LAN from a Go + Docker backend on a home server. The backend gathers weather, calendar, rail, Sonos now-playing, photos and Kilo Code; the admin UI configures panels in the browser.</figcaption>
+    </figure>
+</section>
+
+<section class="glance-section" id="glance-steps">
+    <div class="section-title">
+        <h2>Print it. Flash it. Run it.</h2>
+        <p>From printed parts to rotating panels</p>
+    </div>
+    <ol class="steps-grid reveal">
+        <li class="step-card">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Print the enclosure</h3>
+            <p>Print the custom enclosure and desk stand, then assemble the ESP32-C3 display inside it.</p>
+            <a href="https://makerworld.com/en/models/3192511-glance" target="_blank" rel="noopener">MakerWorld model →</a>
+        </li>
+        <li class="step-card">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>Flash the display</h3>
+            <p>Flash the display firmware and upload the Glance code, following the Quick Start in the GitHub repository.</p>
+            <a href="https://github.com/CoraCodeDev/glance" target="_blank" rel="noopener">Flash instructions on GitHub →</a>
+        </li>
+        <li class="step-card">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Run the backend</h3>
+            <p>Start the Go + Docker backend on a home server, then configure your panels in the admin UI.</p>
+            <a href="https://github.com/CoraCodeDev/glance" target="_blank" rel="noopener">Run instructions on GitHub →</a>
+        </li>
+    </ol>
+</section>
+
+<section>
+    <div class="section-title reveal">
         <h2>Featured Projects</h2>
         <p>What we're working on right now</p>
     </div>
-    <div class="projects-grid">
+    <div class="projects-grid reveal">
         <div class="project-card">
             <span class="tag">Desktop App</span>
             <h3>PDF Splitter</h3>
@@ -63,20 +180,20 @@ description: CoraCode builds software products, developer tools, and open source
             </div>
         </div>
         <div class="project-card">
-            <img class="project-card-cover" src="https://makerworld.bblmw.com/makerworld/model/US61f7339a8f7d75/design/c2d52ee4ba3eba14.jpg" alt="Glance ESP32 desk dashboard in its custom 3D-printed enclosure">
             <span class="tag">Hardware</span>
             <h3>Glance</h3>
-            <p>ESP32-C3 desk dashboard (Waveshare ESP32-C3-Zero + 2.0&quot; ST7789 TFT) in a custom 3D-printed enclosure. Rotating panels for clock, weather, now-playing, calendar, rail departures and photos, driven by a Go + Docker backend on a home server.</p>
+            <p>ESP32-C3 desk dashboard in a custom 3D-printed enclosure. Rotating panels for clock, weather, now-playing, calendar, rail departures and photos, driven by a Go + Docker backend on a home server.</p>
             <div class="project-links">
                 <a href="https://makerworld.com/en/models/3192511-glance">MakerWorld →</a>
                 <a href="https://github.com/CoraCodeDev/glance">GitHub →</a>
+                <a href="/#how-glance-works">How it works →</a>
             </div>
         </div>
     </div>
 </section>
 
 <section id="blog-posts">
-    <div class="section-title">
+    <div class="section-title reveal">
         <h2>Latest from the Blog</h2>
         <p>Thoughts, deep dives, and project updates</p>
     </div>
@@ -85,13 +202,14 @@ description: CoraCode builds software products, developer tools, and open source
     </div>
 </section>
 
-<section class="cta">
+<section class="cta reveal">
     <h2>Want to work with us?</h2>
     <p>We're always open to interesting projects and collaborations.</p>
     <a href="/contact.html" class="btn">Get in Touch</a>
     <a href="https://github.com/CoraCodeDev" class="btn btn-outline" target="_blank" rel="noopener">Browse Our Work</a>
 </section>
 
+<script src="/assets/js/reveal.js"></script>
 <script>
 (async function() {
     const grid = document.getElementById('blog-grid');
