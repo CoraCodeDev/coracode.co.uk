@@ -910,3 +910,90 @@ html.js-reveal .reveal.is-visible {
         grid-template-columns: 1fr;
     }
 }
+
+/* Agents page: downloadable example agent files (native details/summary) */
+.agent-files-intro {
+    color: var(--text-secondary);
+    max-width: 720px;
+    margin: 0 auto 2rem;
+    text-align: center;
+}
+
+.agent-files-list {
+    display: grid;
+    gap: 1rem;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.agent-file-card {
+    background: var(--bg-secondary);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: var(--radius-lg);
+    padding: 0 1.5rem;
+}
+
+.agent-file-card summary {
+    cursor: pointer;
+    padding: 1.25rem 0;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.5;
+}
+
+.agent-file-card summary::marker {
+    color: var(--accent);
+}
+
+.agent-file-card summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.agent-file-job {
+    color: var(--text-secondary);
+    font-weight: 400;
+}
+
+.agent-file-body {
+    padding-bottom: 1.5rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+.agent-file-body p {
+    margin-bottom: 1rem;
+}
+
+.agent-file-body p:last-child {
+    margin-bottom: 0;
+}
+
+.agent-file-body ul {
+    margin: 0 0 1rem 1.25rem;
+}
+
+.agent-file-body li {
+    margin-bottom: 0.5rem;
+}
+
+.agent-file-body li:last-child {
+    margin-bottom: 0;
+}
+
+.agent-file-body a {
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.agent-file-body a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .agent-file-card {
+        padding: 0 1.25rem;
+    }
+}
