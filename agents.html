@@ -3,7 +3,7 @@ title: How I Run AI Agents
 description: How we run a small team of specialist AI agents at CoraCode — planned, implemented, independently reviewed, and merged only with a human go-ahead.
 ---
 
-<section class="hero">
+<section class="hero agents-hero">
     <h1>How I run AI agents</h1>
     <p>At CoraCode, we run a small team of specialist AI agents as one orchestrated workflow for building software. Each agent has a narrow job, the work is checked independently, and a human approves every merge.</p>
 </section>
@@ -110,20 +110,23 @@ description: How we run a small team of specialist AI agents at CoraCode — pla
     <div class="agents-grid reveal">
         <div class="agents-card">
             <h3>Stacked pull requests: verify the base branch</h3>
-            <p>When pull requests are stacked, merging the parent does not reliably retarget the child. Read the base branch back before merging the next layer — never trust that it moved on its own.</p>
+            <p>When pull requests are stacked, merging the parent does not reliably retarget the child.</p>
+            <p>Read the base branch back before merging the next layer — never trust that it moved on its own.</p>
         </div>
         <div class="agents-card">
             <h3>Stale views lie politely</h3>
-            <p>A summary, dashboard, or cached view can look finished while quietly lagging behind. Verify at the source and cut out the middlemen when the answer matters.</p>
+            <p>A summary, dashboard, or cached view can look finished while quietly lagging behind.</p>
+            <p>Verify at the source and cut out the middlemen when the answer matters.</p>
         </div>
         <div class="agents-card">
             <h3>Localhost sign-in assumes one machine</h3>
-            <p>Sign-in flows that redirect to localhost only work when the browser and the app share a machine. On a server or remote setup, carry the authorisation code across deliberately, or use a device flow instead.</p>
+            <p>Sign-in flows that redirect to localhost only work when the browser and the app share a machine.</p>
+            <p>On a server or remote setup, carry the authorisation code across deliberately, or use a device flow instead.</p>
         </div>
     </div>
 </section>
 
-<section class="cta reveal">
+<section class="cta agents-cta reveal">
     <h2>Read the full story</h2>
     <p>We&rsquo;re writing up how this workflow came together — the setup, the mistakes, and what we&rsquo;d do differently.</p>
     <a href="https://blog.coracode.co.uk" class="btn">Read the full story on the blog &rarr;</a>

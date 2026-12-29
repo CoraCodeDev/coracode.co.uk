@@ -257,6 +257,32 @@ main {
     text-underline-offset: 3px;
 }
 
+.experiments-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 6rem;
+}
+
+.experiment-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    min-width: 0;
+}
+
+.experiment-card .tag {
+    align-self: flex-start;
+}
+
+.experiment-read-more {
+    color: var(--accent);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: auto;
+}
+
 .cta {
     text-align: center;
     padding: 4rem 2rem;
@@ -750,7 +776,7 @@ html.js-reveal .reveal.is-visible {
 
 /* Agents page */
 .agents-section {
-    margin-bottom: 6rem;
+    margin-bottom: 3.5rem;
 }
 
 .agents-diagram {
@@ -801,6 +827,57 @@ html.js-reveal .reveal.is-visible {
 
 .agents-card .agents-never strong {
     color: var(--accent);
+}
+
+/* Agents page spacing rhythm: scoped to agents classes only,
+   so global .section-title / .hero / .cta rules used by
+   glance.html and the homepage are unchanged. */
+.agents-hero {
+    margin-bottom: 3.5rem;
+}
+
+.agents-hero h1 {
+    margin-bottom: 1.25rem;
+}
+
+.agents-section .section-title {
+    margin-bottom: 2rem;
+}
+
+.agents-section .section-title h2 {
+    margin-bottom: 1.25rem;
+}
+
+.agents-hero p,
+.agents-section p,
+.agents-cta p {
+    line-height: 1.7;
+}
+
+.agents-card p {
+    margin-bottom: 1rem;
+}
+
+.agents-card p:last-child {
+    margin-bottom: 0;
+}
+
+.agents-section .cta p {
+    margin-bottom: 1rem;
+}
+
+.agents-section .cta p:last-child {
+    margin-bottom: 0;
+}
+
+/* Panel sits inside the section: the section margin provides the gap,
+   so the global .cta margin must not stack on top of it. */
+.agents-section .cta {
+    margin-bottom: 0;
+}
+
+.agents-cta {
+    margin-bottom: 3.5rem;
 }
 
 .cta--left a:not(.btn) {
