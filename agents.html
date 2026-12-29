@@ -82,7 +82,7 @@ description: How we run a small team of specialist AI agents at CoraCode — pla
         <details class="agent-file-card">
             <summary><span class="agent-file-name">Orchestrator</span> <span class="agent-file-job">— coordinates the work and tracks evidence to the end</span> <button type="button" class="agent-file-read" data-agent-file="/assets/agents/orchestrator.md" data-agent-title="Orchestrator" aria-haspopup="dialog">Read the example</button></summary>
             <div class="agent-file-body">
-                <p>Reads the ticket and criteria first, checks readiness, prepares a self-contained context pack for each hand-off, and reads results back at the source before calling anything done.</p>
+                <p>Reads the ticket from your ticket tracker (e.g. Jira) and criteria first, checks readiness, prepares a self-contained context pack for each hand-off, and reads results back at the source before calling anything done.</p>
                 <ul>
                     <li>Plan-first gate: a plan is approved by the human owner before anything is built.</li>
                     <li>Stack-fit check: the assigned agent must match the repository and its test path.</li>
@@ -201,6 +201,27 @@ description: How we run a small team of specialist AI agents at CoraCode — pla
     </dialog>
 </section>
 
+<section class="agents-section" aria-labelledby="agents-vault-heading">
+    <div class="section-title reveal">
+        <h2 id="agents-vault-heading">Shared memory: the vault</h2>
+        <p>Durable notes and where the work comes from</p>
+    </div>
+    <div class="agents-grid reveal">
+        <div class="agents-card">
+            <h3>One vault every agent can read</h3>
+            <p>Agents don&rsquo;t rely on chat memory &mdash; a conversation ends, and anything only said there is gone. Instead, durable shared notes live in one vault every agent can read and write.</p>
+            <p>Use whichever your team already lives in: an Obsidian vault (a folder of markdown notes, local-first) or a Confluence space (a team wiki). The pattern matters, not the product.</p>
+            <p>Decisions and why, open loops with P1/P2/P3-style priorities, a one-line activity log per completed action, and project notes and mockup sources all belong there. If it matters, it&rsquo;s written down &mdash; a task isn&rsquo;t done until its record is.</p>
+        </div>
+        <div class="agents-card">
+            <h3>Where work comes from: the ticket queue</h3>
+            <p>Work arrives as tickets or stories in a tracker &mdash; Jira is one example; Linear or GitHub Issues work just as well &mdash; grouped into epics. The orchestrator pulls from the queue in order.</p>
+            <p>Ticket, branch, pull request, and vault notes form one chain, so any piece of work can be traced from ask to merge. Statuses change only at approved stages, with a human go-ahead &mdash; agents never silently re-prioritise the queue.</p>
+            <p>A fresh agent can pick up any item cold from that chain &mdash; ticket, branch, pull request, and notes &mdash; without needing the chat that produced it.</p>
+        </div>
+    </div>
+</section>
+
 <section class="agents-section" aria-labelledby="agents-rules-heading">
     <div class="section-title reveal">
         <h2 id="agents-rules-heading">House rules</h2>
@@ -217,7 +238,7 @@ description: How we run a small team of specialist AI agents at CoraCode — pla
         </div>
         <div class="agents-card">
             <h3>An activity-log paper trail</h3>
-            <p>Hand-offs and decisions are recorded as we go, so anyone can follow what happened and why.</p>
+            <p>Hand-offs and decisions are recorded as we go in the <a href="#agents-vault-heading">shared notes vault</a>, so anyone can follow what happened and why.</p>
         </div>
         <div class="agents-card">
             <h3>Verify &ldquo;done&rdquo; at the source</h3>

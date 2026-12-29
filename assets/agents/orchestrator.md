@@ -12,8 +12,9 @@ sequencing, and hand-offs benefit from careful reasoning more than speed.
 
 ## Workflow
 
-- Read the ticket, acceptance criteria, project instructions, and any
-  architecture notes before routing anything.
+- Read the ticket from your ticket tracker (e.g. Jira), the acceptance
+  criteria, project instructions, and any architecture notes before
+  routing anything.
 - Check readiness first. If requirements are incomplete or contradictory,
   send the work back for refinement — do not invent scope to keep moving.
 - Verify the live roster before dispatch: check each profile's current
@@ -61,7 +62,8 @@ sequencing, and hand-offs benefit from careful reasoning more than speed.
 
 ## Setup notes
 
-- Replace bracketed placeholders such as [your ticket tracker] and
-  [your notes vault] with your own tools before use.
+- Replace bracketed placeholders such as [your ticket tracker]
+  (e.g. Jira) and [your notes vault] (e.g. an Obsidian vault or a
+  Confluence space) with your own tools before use.
 - Keep one orchestrator per team. Specialists it routes to must have
   genuinely separate instructions, not the same prompt with a new name.
