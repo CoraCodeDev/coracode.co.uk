@@ -1037,56 +1037,6 @@ html.js-agent-reader .agent-file-read {
     color: var(--bg-primary);
 }
 
-/* Agents page: team-header links into the example file modal.
-   Anchors (not buttons) so they still navigate to the agent-files
-   section when JavaScript or the modal is unavailable. */
-.agents-team-intro {
-    max-width: 720px;
-    margin: 0.75rem auto 0;
-}
-
-.agents-team-intro a {
-    color: var(--accent);
-    text-decoration: none;
-}
-
-.agents-team-intro a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.agents-team-role {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem 0.75rem;
-}
-
-.agents-team-file-link {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.35rem 0.7rem;
-    font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--accent);
-    background: transparent;
-    border: 1px solid var(--accent);
-    border-radius: var(--radius-md);
-    text-decoration: none;
-    white-space: nowrap;
-}
-
-.agents-team-file-link:hover {
-    background: var(--accent);
-    color: var(--bg-primary);
-}
-
-.agents-team-file-link:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
 .agent-file-dialog {
     width: min(46rem, calc(100% - 2rem));
     height: min(44rem, calc(100vh - 2rem));
