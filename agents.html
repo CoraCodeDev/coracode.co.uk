@@ -26,40 +26,46 @@ description: How we run a small team of specialist AI agents at CoraCode — pla
     <div class="section-title reveal">
         <h2 id="agents-team-heading">The team</h2>
         <p>Specialists by role, not generalists with extra steps</p>
+        <p class="agents-team-intro">Every role has a ready-to-adapt example file — click through from a role below to read or copy it, or jump to <a href="#agents-files-heading">the agent files</a>.</p>
     </div>
     <div class="agents-grid reveal">
         <div class="agents-card">
-            <h3>Orchestrator</h3>
+            <h3 class="agents-team-role">Orchestrator <a class="agents-team-file-link" href="#agents-files-heading" data-agent-file="/assets/agents/orchestrator.md" data-agent-title="Orchestrator" aria-haspopup="dialog">Example agents.md &rarr;</a></h3>
             <p>Coordinates the work, prepares context for each hand-off, and tracks evidence and blockers to the end.</p>
             <p class="agents-never"><strong>Never:</strong> merges, releases, or treats its own checks as independent review.</p>
         </div>
         <div class="agents-card">
-            <h3>Planner</h3>
+            <h3 class="agents-team-role">General <a class="agents-team-file-link" href="#agents-files-heading" data-agent-file="/assets/agents/general.md" data-agent-title="General" aria-haspopup="dialog">Example agents.md &rarr;</a></h3>
+            <p>The front-desk agent for briefs, checks, and reports: takes the brief, does read-only lookups from consented sources, and reports back plainly — including when it is unsure.</p>
+            <p class="agents-never"><strong>Never:</strong> sends, buys, deletes, moves, or books anything without a draft and an explicit yes first.</p>
+        </div>
+        <div class="agents-card">
+            <h3 class="agents-team-role">Planner <a class="agents-team-file-link" href="#agents-files-heading" data-agent-file="/assets/agents/planner.md" data-agent-title="Planner" aria-haspopup="dialog">Example agents.md &rarr;</a></h3>
             <p>Turns a brief into a step-by-step plan with clear acceptance criteria before anything is built.</p>
             <p class="agents-never"><strong>Never:</strong> edits code, or invents scope where the brief is silent.</p>
         </div>
         <div class="agents-card">
-            <h3>Implementer</h3>
+            <h3 class="agents-team-role">Implementer <a class="agents-team-file-link" href="#agents-files-heading" data-agent-file="/assets/agents/implementer.md" data-agent-title="Implementer" aria-haspopup="dialog">Example agents.md &rarr;</a></h3>
             <p>Builds the approved plan on a scoped branch and shows the evidence: changes, tests, and check results.</p>
             <p class="agents-never"><strong>Never:</strong> marks its own homework, or merges its own work.</p>
         </div>
         <div class="agents-card">
-            <h3>Security reviewer</h3>
+            <h3 class="agents-team-role">Security reviewer <a class="agents-team-file-link" href="#agents-files-heading" data-agent-file="/assets/agents/security-reviewer.md" data-agent-title="Security reviewer" aria-haspopup="dialog">Example agents.md &rarr;</a></h3>
             <p>Independently reviews the change and its evidence for security and quality problems.</p>
             <p class="agents-never"><strong>Never:</strong> approves on the implementer&rsquo;s summary alone.</p>
         </div>
         <div class="agents-card">
-            <h3>QA</h3>
+            <h3 class="agents-team-role">QA <a class="agents-team-file-link" href="#agents-files-heading" data-agent-file="/assets/agents/qa-engineer.md" data-agent-title="QA engineer" aria-haspopup="dialog">Example agents.md &rarr;</a></h3>
             <p>Verifies the result against the acceptance criteria with real runs and recorded evidence.</p>
             <p class="agents-never"><strong>Never:</strong> stands in for independent security review.</p>
         </div>
         <div class="agents-card">
-            <h3>Designer</h3>
+            <h3 class="agents-team-role">Designer <a class="agents-team-file-link" href="#agents-files-heading" data-agent-file="/assets/agents/ui-ux.md" data-agent-title="UI/UX" aria-haspopup="dialog">Example agents.md &rarr;</a></h3>
             <p>Shapes layout, wording, and interaction so the result is clear and usable on real screens.</p>
             <p class="agents-never"><strong>Never:</strong> adds decoration that gets in the way of the job.</p>
         </div>
         <div class="agents-card">
-            <h3>Product manager</h3>
+            <h3 class="agents-team-role">Product manager <a class="agents-team-file-link" href="#agents-files-heading" data-agent-file="/assets/agents/product-manager.md" data-agent-title="Product manager" aria-haspopup="dialog">Example agents.md &rarr;</a></h3>
             <p>Refines requirements and acceptance criteria so &ldquo;done&rdquo; means the same thing to everyone.</p>
             <p class="agents-never"><strong>Never:</strong> quietly expands scope mid-build.</p>
         </div>
