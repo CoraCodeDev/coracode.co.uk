@@ -9,11 +9,13 @@
             <span></span>
         </button>
         <ul>
-            {% assign nav_items = "Home,Projects,About,Blog,Contact" | split: "," %}
+            {% assign nav_items = "Home,Projects,Experiments,About,Blog,Contact" | split: "," %}
             {% for item in nav_items %}
             {% assign slug = item | downcase %}
             {% if slug == "blog" %}
             <li><a href="https://blog.coracode.co.uk" target="_blank">{{ item }}</a></li>
+            {% elsif slug == "experiments" %}
+            <li><a href="/#experiments">{{ item }}</a></li>
             {% else %}
             {% assign url = "/" %}
             {% if slug != "home" %}
