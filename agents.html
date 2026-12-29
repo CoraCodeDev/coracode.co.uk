@@ -1,0 +1,132 @@
+---
+title: How I Run AI Agents
+description: How we run a small team of specialist AI agents at CoraCode — planned, implemented, independently reviewed, and merged only with a human go-ahead.
+---
+
+<section class="hero">
+    <h1>How I run AI agents</h1>
+    <p>At CoraCode, we run a small team of specialist AI agents as one orchestrated workflow for building software. Each agent has a narrow job, the work is checked independently, and a human approves every merge.</p>
+</section>
+
+<section class="agents-section" aria-labelledby="agents-workflow-heading">
+    <div class="section-title reveal">
+        <h2 id="agents-workflow-heading">From brief to merge</h2>
+        <p>One workflow, clear hand-offs, a human at both ends</p>
+    </div>
+    <figure class="agents-diagram reveal">
+        <picture>
+            <source media="(max-width: 640px)" srcset="/assets/agents-workflow-mobile.svg">
+            <img src="/assets/agents-workflow.svg" alt="Workflow diagram: Me gives the brief to a general agent, who talks both ways with an orchestrator. The orchestrator works with a planner and then an implementer. An independent security review checks the work and, on failure, loops back to the implementer. QA then verifies the result, a pull request runs CI checks, and only Me approves the merge." width="1000" height="480">
+        </picture>
+        <figcaption>The brief starts with a human and the merge ends with one. If security review fails, the work loops back to the implementer — it does not drift onward.</figcaption>
+    </figure>
+</section>
+
+<section class="agents-section" aria-labelledby="agents-team-heading">
+    <div class="section-title reveal">
+        <h2 id="agents-team-heading">The team</h2>
+        <p>Specialists by role, not generalists with extra steps</p>
+    </div>
+    <div class="agents-grid reveal">
+        <div class="agents-card">
+            <h3>Orchestrator</h3>
+            <p>Coordinates the work, prepares context for each hand-off, and tracks evidence and blockers to the end.</p>
+            <p class="agents-never"><strong>Never:</strong> merges, releases, or treats its own checks as independent review.</p>
+        </div>
+        <div class="agents-card">
+            <h3>Planner</h3>
+            <p>Turns a brief into a step-by-step plan with clear acceptance criteria before anything is built.</p>
+            <p class="agents-never"><strong>Never:</strong> edits code, or invents scope where the brief is silent.</p>
+        </div>
+        <div class="agents-card">
+            <h3>Implementer</h3>
+            <p>Builds the approved plan on a scoped branch and shows the evidence: changes, tests, and check results.</p>
+            <p class="agents-never"><strong>Never:</strong> marks its own homework, or merges its own work.</p>
+        </div>
+        <div class="agents-card">
+            <h3>Security reviewer</h3>
+            <p>Independently reviews the change and its evidence for security and quality problems.</p>
+            <p class="agents-never"><strong>Never:</strong> approves on the implementer&rsquo;s summary alone.</p>
+        </div>
+        <div class="agents-card">
+            <h3>QA</h3>
+            <p>Verifies the result against the acceptance criteria with real runs and recorded evidence.</p>
+            <p class="agents-never"><strong>Never:</strong> stands in for independent security review.</p>
+        </div>
+        <div class="agents-card">
+            <h3>Designer</h3>
+            <p>Shapes layout, wording, and interaction so the result is clear and usable on real screens.</p>
+            <p class="agents-never"><strong>Never:</strong> adds decoration that gets in the way of the job.</p>
+        </div>
+        <div class="agents-card">
+            <h3>Product manager</h3>
+            <p>Refines requirements and acceptance criteria so &ldquo;done&rdquo; means the same thing to everyone.</p>
+            <p class="agents-never"><strong>Never:</strong> quietly expands scope mid-build.</p>
+        </div>
+    </div>
+</section>
+
+<section class="agents-section" aria-labelledby="agents-rules-heading">
+    <div class="section-title reveal">
+        <h2 id="agents-rules-heading">House rules</h2>
+        <p>The habits that keep the workflow honest</p>
+    </div>
+    <div class="agents-grid reveal">
+        <div class="agents-card">
+            <h3>Nothing ships without a human go</h3>
+            <p>No merge, post, or deployment happens without an explicit human approval first.</p>
+        </div>
+        <div class="agents-card">
+            <h3>Independent review</h3>
+            <p>The agent that built the change never reviews it. A separate reviewer sees the evidence, not the sales pitch.</p>
+        </div>
+        <div class="agents-card">
+            <h3>An activity-log paper trail</h3>
+            <p>Hand-offs and decisions are recorded as we go, so anyone can follow what happened and why.</p>
+        </div>
+        <div class="agents-card">
+            <h3>Verify &ldquo;done&rdquo; at the source</h3>
+            <p>A subagent reporting &ldquo;done&rdquo; is a claim, not proof. We check it against the source of truth before moving on.</p>
+        </div>
+    </div>
+</section>
+
+<section class="agents-section" aria-labelledby="agents-skills-heading">
+    <div class="section-title reveal">
+        <h2 id="agents-skills-heading">Skills, briefly</h2>
+        <p>Repeatable work, packaged once and reused</p>
+    </div>
+    <div class="cta cta--narrow cta--left reveal">
+        <p>Where a procedure works well, we package it as a reusable skill: the steps, the checks, and the pitfalls, in one place the whole team can load on demand instead of re-deriving it each time.</p>
+        <p>The craft is in the packaging. Package the procedure, scrub the person: strip out names, paths, and private details, and leave clear placeholders where each reader fills in their own details. What remains is the reusable part — safe to share, easy to adapt.</p>
+    </div>
+</section>
+
+<section class="agents-section" aria-labelledby="agents-lessons-heading">
+    <div class="section-title reveal">
+        <h2 id="agents-lessons-heading">Lessons we keep re-learning</h2>
+        <p>Short notes from the workflow, hard-won</p>
+    </div>
+    <div class="agents-grid reveal">
+        <div class="agents-card">
+            <h3>Stacked pull requests: verify the base branch</h3>
+            <p>When pull requests are stacked, merging the parent does not reliably retarget the child. Read the base branch back before merging the next layer — never trust that it moved on its own.</p>
+        </div>
+        <div class="agents-card">
+            <h3>Stale views lie politely</h3>
+            <p>A summary, dashboard, or cached view can look finished while quietly lagging behind. Verify at the source and cut out the middlemen when the answer matters.</p>
+        </div>
+        <div class="agents-card">
+            <h3>Localhost sign-in assumes one machine</h3>
+            <p>Sign-in flows that redirect to localhost only work when the browser and the app share a machine. On a server or remote setup, carry the authorisation code across deliberately, or use a device flow instead.</p>
+        </div>
+    </div>
+</section>
+
+<section class="cta reveal">
+    <h2>Read the full story</h2>
+    <p>We&rsquo;re writing up how this workflow came together — the setup, the mistakes, and what we&rsquo;d do differently.</p>
+    <a href="https://blog.coracode.co.uk" class="btn">Read the full story on the blog &rarr;</a>
+</section>
+
+<script src="/assets/js/reveal.js"></script>
