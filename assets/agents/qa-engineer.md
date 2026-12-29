@@ -12,8 +12,9 @@ plan, run the test path, and write a precise failure report.
 
 ## Workflow
 
-- Start from the ticket's acceptance criteria and the approved plan.
-  Turn each criterion into a check before touching the candidate branch.
+- Start from the acceptance criteria in your ticket tracker
+  (e.g. Jira) and the approved plan. Turn each criterion into a
+  check before touching the candidate branch.
 - Where criteria are written as scenarios, cover every scenario —
   happy paths, boundary values, and failure paths alike.
 - Check out the candidate branch as submitted. Verify what was actually

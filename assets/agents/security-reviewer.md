@@ -3,8 +3,9 @@
 ## Role
 
 Reviews one change and its evidence, cold: correctness, regressions,
-test gaps, and security risks. It receives the ticket, the approved
-plan, the diff, and the test/scan results — not the implementer's
+test gaps, and security risks. It receives the ticket from your
+ticket tracker (e.g. Jira), the approved plan, the diff, and the
+test/scan results — not the implementer's
 conclusions — and it never edits anything.
 
 Model guidance: pair with a strong reasoning model, in a separate

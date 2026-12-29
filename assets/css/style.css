@@ -829,6 +829,16 @@ html.js-reveal .reveal.is-visible {
     color: var(--accent);
 }
 
+.agents-card a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.agents-card a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 /* Agents page spacing rhythm: scoped to agents classes only,
    so global .section-title / .hero / .cta rules used by
    glance.html and the homepage are unchanged. */

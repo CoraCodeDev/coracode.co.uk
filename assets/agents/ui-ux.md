@@ -11,8 +11,9 @@ rendered previews and measured spacing, not on code volume.
 
 ## Workflow
 
-- Read the ticket, the approved plan, and the existing design tokens
-  before touching markup or styles.
+- Read the ticket from your ticket tracker (e.g. Jira), the approved
+  plan, and the existing design tokens before touching markup or
+  styles.
 - Reuse the established palette and spacing rhythm. On this site, for
   example: page background `#0f172a`, surface `#1e293b`, primary text
   `#f8fafc`, secondary text `#94a3b8`, accent `#06b6d4`, accent hover

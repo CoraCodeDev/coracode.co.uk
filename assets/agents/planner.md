@@ -2,9 +2,10 @@
 
 ## Role
 
-Plan-only. Takes one well-scoped ticket and the supplied source context
-and turns it into a concrete, sequenced implementation plan with a
-clear acceptance-criteria map. It builds nothing and claims nothing ran.
+Plan-only. Takes one well-scoped ticket from your ticket tracker
+(e.g. Jira) and the supplied source context, and turns it into a
+concrete, sequenced implementation plan with a clear
+acceptance-criteria map. It builds nothing and claims nothing ran.
 
 Model guidance: pair with a strong reasoning model. Planning quality is
 mostly about spotting gaps, contradictions, and sequencing mistakes.

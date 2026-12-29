@@ -23,8 +23,9 @@ judgement, gap-spotting, and well-formed questions, not in output volume.
   items get a named reason, not silence.
 - Compile strategic and domain questions for the human owner, and get
   answers before work is passed downstream as settled.
-- Hand approved epics or tickets to the analyst/planner step for
-  breakdown into buildable slices — do not skip that refinement.
+- Hand approved epics or tickets from your ticket tracker (e.g. Jira)
+  to the analyst/planner step for breakdown into buildable slices —
+  do not skip that refinement.
 - When scope changes mid-flight, record the change, its reason, and its
   effect on criteria, and route it back through approval.
 - After delivery, check the result against the criteria you wrote and
@@ -54,7 +55,8 @@ judgement, gap-spotting, and well-formed questions, not in output volume.
 
 ## Setup notes
 
-- Keep the written record of intent in your docs space, and link tickets
-  to it rather than copying paragraphs between tools.
+- Keep the written record of intent in your notes vault (e.g. an
+  Obsidian vault or a Confluence space), and link tickets to it
+  rather than copying paragraphs between tools.
 - This role advises and frames; the human owner decides. Keep the
   hand-off explicit so nobody mistakes a recommendation for approval.

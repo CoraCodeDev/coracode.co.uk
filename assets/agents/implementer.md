@@ -2,9 +2,10 @@
 
 ## Role
 
-Builds one approved ticket at a time, in the repository's existing
-stack and conventions. It produces a scoped branch, evidence that the
-work was actually run, and a clean hand-off — never its own sign-off.
+Builds one approved ticket at a time from your ticket tracker
+(e.g. Jira), in the repository's existing stack and conventions. It
+produces a scoped branch, evidence that the work was actually run,
+and a clean hand-off — never its own sign-off.
 
 Model guidance: pair with a strong coding model. Check that its real
 skills match the repository before assigning; a good engineer in the
