@@ -9,7 +9,7 @@ description: Software products, tools, and experiments from CoraCode.
 </section>
 
 <section>
-    <div class="projects-grid">
+    <div class="projects-grid reveal">
         <div class="project-card">
             <span class="tag">Desktop App · C# · .NET MAUI</span>
             <h3 id="pdf-splitter">PDF Splitter</h3>
@@ -28,7 +28,37 @@ description: Software products, tools, and experiments from CoraCode.
             <div class="project-links">
                 <a href="https://makerworld.com/en/models/3192511-glance">MakerWorld →</a>
                 <a href="https://github.com/CoraCodeDev/glance">GitHub →</a>
+                <a href="/#how-glance-works">How it works →</a>
             </div>
         </div>
     </div>
 </section>
+
+<section class="glance-section" id="glance-steps" aria-labelledby="glance-steps-heading">
+    <div class="section-title">
+        <h2 id="glance-steps-heading">Glance, in three steps</h2>
+        <p>Print it, flash it, run it — then configure panels in the admin UI</p>
+    </div>
+    <ol class="steps-grid reveal">
+        <li class="step-card">
+            <span class="step-number" aria-hidden="true">1</span>
+            <h3>Print the enclosure</h3>
+            <p>Print the custom enclosure and desk stand, then assemble the ESP32-C3 display inside it.</p>
+            <a href="https://makerworld.com/en/models/3192511-glance" target="_blank" rel="noopener">MakerWorld model →</a>
+        </li>
+        <li class="step-card">
+            <span class="step-number" aria-hidden="true">2</span>
+            <h3>Flash the display</h3>
+            <p>Flash the display firmware and upload the Glance code, following the Quick Start in the GitHub repository.</p>
+            <a href="https://github.com/CoraCodeDev/glance" target="_blank" rel="noopener">Flash instructions on GitHub →</a>
+        </li>
+        <li class="step-card">
+            <span class="step-number" aria-hidden="true">3</span>
+            <h3>Run the backend</h3>
+            <p>Start the Go + Docker backend on a home server, then configure your panels in the admin UI.</p>
+            <a href="https://github.com/CoraCodeDev/glance" target="_blank" rel="noopener">Run instructions on GitHub →</a>
+        </li>
+    </ol>
+</section>
+
+<script src="/assets/js/reveal.js"></script>
