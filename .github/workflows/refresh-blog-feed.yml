@@ -1,0 +1,67 @@
+name: Refresh blog feed
+
+# Keeps _data/blog.json (rendered by the homepage "Latest from the Blog"
+# section at Jekyll build time) in sync with the public blog RSS feed.
+# Runs every 6 hours and on manual dispatch. Scheduled workflows only
+# run from the default branch, so this takes effect once on main.
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: refresh-blog-feed
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refresh blog feed data
+        run: python3 .github/scripts/refresh_blog_feed.py
+
+      - name: Commit refreshed feed data
+        id: commit
+        run: |
+          if git diff --quiet -- _data/blog.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No blog feed changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/blog.json
+          git commit -m "chore: refresh blog feed data"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Commits pushed with GITHUB_TOKEN do not trigger a GitHub Pages
+      # build (GitHub docs: "Commits pushed by a GitHub Actions workflow
+      # that uses the GITHUB_TOKEN do not trigger a GitHub Pages build"),
+      # so request a build explicitly. POSTing /pages/builds is
+      # documented as having the same effect as pushing to the
+      # publishing branch. One build at a time per repository; builds
+      # requested while one is running are queued.
+      - name: Request GitHub Pages build
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          curl --fail-with-body --silent --show-error --request POST \
+            --header "Authorization: Bearer ${{ github.token }}" \
+            --header "Accept: application/vnd.github+json" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds"
